@@ -12,17 +12,21 @@ repositories {
 }
 
 gradlePlugin {
-    website = "https://github.com/isXander/onepassword-gradle"
-    vcsUrl = "https://github.com/isXander/onepassword-gradle.git"
+    website = "https://github.com/isXander/secrets-gradle"
+    vcsUrl = "https://github.com/isXander/secrets-gradle.git"
 
     plugins {
-        create("onePasswordGradle") {
-            id = "dev.isxander.onepassword-gradle"
-            implementationClass = "dev.isxander.opsecrets.OpGradlePlugin"
+        create("secrets") {
+            id = "dev.isxander.secrets"
+            implementationClass = "dev.isxander.secrets.SecretsGradlePlugin"
 
-            displayName = "1Password Gradle Plugin"
-            description = "Fetches secrets from 1Password CLI for use in builds."
+            displayName = "Secrets Gradle Plugin"
+            description = "Fetches secrets various sources, such as 1Password CLI or macOS Keychain."
             tags = listOf("1password", "secrets", "security", "credentials", "cli")
         }
     }
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }

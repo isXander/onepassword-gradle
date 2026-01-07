@@ -1,3 +1,3 @@
-rootProject.name = "onepassword-gradle"
+rootProject.name = "gradle-secrets-plugin"
 
-//includeBuild("test-project")
+includeBuild("test-project")
